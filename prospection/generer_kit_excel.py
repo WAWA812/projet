@@ -34,7 +34,7 @@ def widths(ws, ws_w):
 SIGN = ("Wawa Rodolphe\nFondateur & Directeur Général – Expressions Digitales SARL\n"
         "Maintenance • Développement web & applications • Sécurité informatique • Formation\n"
         "info@expressionsdigitales.com | www.expressionsdigitales.com | www.wawarodolphe.com\n"
-        "Tél. : +225 01 71 34 13 89 / +225 07 14 10 77 70 | RCCM : [À COMPLÉTER] | Abidjan, Côte d'Ivoire\n\n"
+        "Tél. : +225 01 71 34 13 89 / +225 07 14 10 77 70 | Abidjan, Côte d'Ivoire\n\n"
         "Vous ne souhaitez plus recevoir nos messages ? Répondez simplement « STOP » et nous vous retirerons de notre liste.")
 
 SECTEURS = ["Santé (cliniques, cabinets, pharmacies)", "Éducation (écoles, centres de formation)",
@@ -75,7 +75,7 @@ rows = [
  ("", ""),
  ("HYPOTHÈSE", "Adresse d'envoi retenue : info@expressionsdigitales.com (compris d'après votre message dicté – à corriger dans les modèles si elle est différente)."),
  ("PLAN SUR 30 JOURS", ""),
- ("Jours 1–3", "Configurer SPF, DKIM, DMARC (onglet Délivrabilité). Compléter le RCCM dans la signature. Créer/compléter la fiche Google Business Profile et la page LinkedIn d'Expressions Digitales."),
+ ("Jours 1–3", "Configurer SPF, DKIM, DMARC (onglet Délivrabilité). Créer/compléter la fiche Google Business Profile et la page LinkedIn d'Expressions Digitales."),
  ("Jours 4–7", "Constituer les 100 premiers prospects (2 secteurs prioritaires : Santé et Éducation). Premiers envois : 10 à 15/jour."),
  ("Jours 8–21", "Monter à 20–30 envois/jour. Ajouter Cabinets, Hôtellerie, PME. Relances J+5 / J+12. Appeler chaque réponse positive."),
  ("Jours 22–30", "Bilan dans le Tableau de bord : garder les secteurs et les objets d'email qui répondent le mieux, abandonner les autres. Objectif réaliste : 5–10 % de réponses, 3 à 5 rendez-vous."),
@@ -349,7 +349,7 @@ chk = [
  ("Signature DKIM activée", "Signe vos emails : indispensable pour Gmail, Outlook, Yahoo.", "Activer DKIM dans l'administration de la messagerie, puis ajouter l'enregistrement DNS fourni."),
  ("Enregistrement DMARC", "Protège votre domaine contre l'usurpation et améliore la confiance.", "TXT _dmarc : commencer par v=DMARC1; p=none; rua=mailto:info@expressionsdigitales.com"),
  ("Test de délivrabilité", "Vérifier le score avant de prospecter.", "Envoyer un email de test sur mail-tester.com et viser 9/10 ou plus."),
- ("Signature complète", "Crédibilité et obligation d'identification de l'expéditeur.", "Nom, fonction, société, téléphone, RCCM, site web (voir modèles)."),
+ ("Signature complète", "Crédibilité et obligation d'identification de l'expéditeur.", "Nom, fonction, société, téléphones, email, sites web (déjà inclus dans les modèles)."),
  ("Mention de désinscription", "Obligation légale et réduit les signalements en spam.", "Déjà incluse dans tous les modèles (« Répondez STOP »)."),
  ("Montée en charge progressive", "Un nouveau domaine qui envoie beaucoup d'un coup est bloqué.", "10–15/jour en semaine 1, puis +10 par semaine. Max 40–50/jour depuis une boîte classique."),
  ("Emails texte, peu de liens, pas de pièce jointe", "Les filtres anti-spam pénalisent images, liens multiples et PJ au 1er contact.", "1 lien maximum (votre site). Envoyer la plaquette PDF seulement après une réponse."),
