@@ -1,0 +1,82 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Guide SPF DKIM DMARC o2switch</title>
+<style>
+@page{size:A4;margin:16mm 16mm 18mm}
+body{font-family:Arial,Helvetica,sans-serif;color:#1d2733;font-size:10.5pt;line-height:1.5}
+h1{color:#1F3A5F;font-size:20pt;margin:0 0 2mm}
+.sub{color:#555;font-size:10pt;margin-bottom:6mm;border-bottom:3px solid #E8792B;padding-bottom:3mm}
+h2{color:#1F3A5F;font-size:13pt;margin:7mm 0 2mm}
+h2 span{display:inline-block;background:#E8792B;color:#fff;border-radius:50%;width:7mm;height:7mm;text-align:center;line-height:7mm;font-size:10.5pt;margin-right:2mm}
+ol,ul{margin:1mm 0 2mm 6mm;padding-left:3mm}
+li{margin:1mm 0}
+code,.code{font-family:"Courier New",monospace;background:#EAF0F7;padding:.3mm 1.5mm;border-radius:1mm;font-size:9.5pt}
+.code{display:block;padding:3mm;margin:2mm 0;white-space:pre-wrap;word-break:break-all}
+.box{background:#FFF5CC;border-left:4px solid #E8792B;padding:3mm 4mm;margin:3mm 0;font-size:10pt}
+.ok{background:#E8F5E9;border-left:4px solid #2E7D32;padding:3mm 4mm;margin:3mm 0;font-size:10pt}
+table{border-collapse:collapse;width:100%;margin:2mm 0;font-size:9.5pt}
+th,td{border:1px solid #C9D3DF;padding:2mm;text-align:left;vertical-align:top}
+th{background:#1F3A5F;color:#fff}
+</style></head><body>
+<h1>Configurer SPF, DKIM et DMARC chez o2switch</h1>
+<div class="sub">Domaine : <b>expressionsdigitales.com</b> · Adresse d'envoi : <b>info@expressionsdigitales.com</b> · Durée : 20 minutes, plus 24 à 48 h de propagation</div>
+
+<p><b>Pourquoi ?</b> Depuis 2024, Gmail et Yahoo exigent que les expéditeurs soient authentifiés par SPF et DKIM, et DMARC pour les envois en nombre. Sans ces trois réglages, vos emails de prospection risquent de finir en spam ou d'être refusés.</p>
+<div class="box">o2switch utilise <b>cPanel</b>. Les étapes ci-dessous suivent l'interface standard de cPanel ; les intitulés peuvent varier légèrement. En cas de doute, le support o2switch peut vous guider.</div>
+
+<h2><span>1</span>Se connecter à cPanel</h2>
+<ol>
+<li>Connectez-vous à votre espace client o2switch, puis ouvrez <b>cPanel</b>.</li>
+<li>Vérifiez dans <b>E-mail → Comptes de messagerie</b> que <code>info@expressionsdigitales.com</code> existe bien.</li>
+</ol>
+
+<h2><span>2</span>Activer SPF et DKIM (automatique)</h2>
+<ol>
+<li>Dans la section <b>E-mail</b>, cliquez sur <b>Délivrabilité des e-mails</b> (<i>Email Deliverability</i>).</li>
+<li>Repérez la ligne <b>expressionsdigitales.com</b>.</li>
+<li>Si l'état indique <b>« Problèmes détectés »</b>, cliquez sur <b>Réparer</b> (ou <b>Gérer</b>, puis <b>Installer l'enregistrement suggéré</b> pour DKIM puis pour SPF).</li>
+<li>Revenez sur la page : DKIM et SPF doivent afficher <b>« Valide »</b>. Sinon, attendez quelques heures et rafraîchissez.</li>
+</ol>
+<div class="box"><b>Un seul enregistrement SPF par domaine.</b> Si vous utilisez aussi un autre service d'envoi (Brevo, Google Workspace…), il faut fusionner ses directives dans le même enregistrement SPF, pas en créer un deuxième.</div>
+
+<h2><span>3</span>Ajouter DMARC (manuel, après SPF et DKIM)</h2>
+<p>Attendez que SPF et DKIM soient valides (idéalement 24 à 48 h), puis :</p>
+<ol>
+<li>cPanel → section <b>Domaines</b> → <b>Éditeur de zone</b> (<i>Zone Editor</i>).</li>
+<li>Sur la ligne <b>expressionsdigitales.com</b>, cliquez sur <b>Gérer</b>, puis <b>Ajouter un enregistrement</b> → type <b>TXT</b>.</li>
+<li>Remplissez :</li>
+</ol>
+<table>
+<tr><th>Champ</th><th>Valeur à saisir</th></tr>
+<tr><td>Nom</td><td><code>_dmarc.expressionsdigitales.com.</code></td></tr>
+<tr><td>TTL</td><td><code>14400</code> (valeur par défaut)</td></tr>
+<tr><td>Type</td><td><code>TXT</code></td></tr>
+<tr><td>Enregistrement</td><td><code>v=DMARC1; p=none; rua=mailto:info@expressionsdigitales.com; fo=1</code></td></tr>
+</table>
+<ol start="4"><li>Enregistrez.</li></ol>
+<p><code>p=none</code> = mode observation : vous recevez des rapports sans bloquer aucun email. <b>Après 4 semaines sans problème</b>, remplacez par <code>p=quarantine</code> pour mieux protéger votre domaine contre l'usurpation.</p>
+
+<h2><span>4</span>Tester</h2>
+<ol>
+<li>Allez sur <b>mail-tester.com</b>, copiez l'adresse affichée.</li>
+<li>Depuis <code>info@expressionsdigitales.com</code>, envoyez-y un de vos modèles d'emails de prospection (avec la signature).</li>
+<li>Cliquez sur « Ensuite, vérifiez votre score ». <b>Objectif : 9/10 ou plus.</b> Le rapport indique précisément ce qu'il faut corriger.</li>
+<li>Vérification complémentaire : <b>mxtoolbox.com</b> → outils « SPF Record Lookup » et « DMARC Lookup ».</li>
+</ol>
+<div class="ok">Quand mail-tester affiche 9/10 ou plus, cochez « Oui » sur les lignes SPF, DKIM, DMARC et Test de l'onglet <b>Délivrabilité</b> du kit de prospection.</div>
+
+<h2><span>5</span>Bonnes pratiques d'envoi</h2>
+<ul>
+<li><b>Montée progressive :</b> 10–15 emails/jour la 1re semaine, puis +10 par semaine. Ne dépassez pas 40–50/jour depuis la boîte o2switch.</li>
+<li><b>Limites d'envoi :</b> comme tout hébergeur mutualisé, o2switch limite le nombre d'emails par heure. Renseignez-vous auprès du support et restez largement en dessous.</li>
+<li><b>Texte simple :</b> 1 lien maximum (votre site), pas de pièce jointe au premier contact, pas d'objet en MAJUSCULES ni de « GRATUIT !!! ».</li>
+<li><b>Désinscriptions :</b> traitez chaque « STOP » sous 48 h.</li>
+<li><b>Au-delà de 50/jour :</b> passez par un outil d'emailing (Brevo, Mailchimp…) et ajoutez son SPF et son DKIM au domaine.</li>
+</ul>
+
+<h2>En cas de problème</h2>
+<table>
+<tr><th>Symptôme</th><th>Cause probable</th><th>Solution</th></tr>
+<tr><td>Pas de bouton « Réparer »</td><td>Les DNS du domaine sont gérés ailleurs (chez le registraire)</td><td>Copier les enregistrements suggérés par cPanel et les ajouter dans la zone DNS du registraire</td></tr>
+<tr><td>SPF « invalide » après réparation</td><td>Deux enregistrements SPF</td><td>Supprimer le doublon dans l'Éditeur de zone, n'en garder qu'un</td></tr>
+<tr><td>Score mail-tester &lt; 7</td><td>DKIM pas encore propagé, ou contenu jugé promotionnel</td><td>Attendre 24 h, simplifier le texte, retester</td></tr>
+</table>
+</body></html>
