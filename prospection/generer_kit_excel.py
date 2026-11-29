@@ -6,7 +6,7 @@ from openpyxl.utils import get_column_letter
 from datetime import date
 
 F = "Arial"
-NAVY = "1F3A5F"; ORANGE = "E8792B"; LIGHT = "EAF0F7"; YEL = "FFF5CC"
+NAVY = "121216"; ORANGE = "F77F00"; LIGHT = "EAF0F7"; YEL = "FFF5CC"
 thin = Side(style="thin", color="C9D3DF"); B = Border(left=thin, right=thin, top=thin, bottom=thin)
 def hdr(ws, row, cols):
     for c in range(1, cols+1):
@@ -92,6 +92,16 @@ for a, b in rows:
         ws.cell(row=r, column=1).alignment = Alignment(vertical="top")
     r += 1
 widths(ws, [22, 110])
+from openpyxl.drawing.image import Image as XLImage
+from openpyxl.drawing.spreadsheet_drawing import OneCellAnchor, AnchorMarker
+from openpyxl.drawing.xdr import XDRPositiveSize2D
+from openpyxl.utils.units import pixels_to_EMU
+_logo = XLImage("/home/user/projet/prospection/logo_officiel/Logo_ED_transparent_pour_fond_clair.png")
+_logo.width, _logo.height = 230, int(230 * _logo.height / _logo.width)
+_logo.anchor = OneCellAnchor(_from=AnchorMarker(col=1, colOff=pixels_to_EMU(560), row=0, rowOff=pixels_to_EMU(4)),
+                             ext=XDRPositiveSize2D(pixels_to_EMU(_logo.width), pixels_to_EMU(_logo.height)))
+ws.add_image(_logo)
+ws.row_dimensions[1].height = 34; ws.row_dimensions[2].height = 30
 
 # ---------- 2. Prospects ----------
 ws = wb.create_sheet("Prospects")
